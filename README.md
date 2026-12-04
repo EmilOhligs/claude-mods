@@ -6,21 +6,17 @@ Meine Mods für Claude Code, gebündelt als Marketplace. Jeder Eintrag ist ein e
 
 | Mod | Was er macht |
 | --- | --- |
-| [token-counter](token-counter/) | Dashboard über dem Prompt (Kontext, Limits, Planer vs. Umsetzer) mit Empfehlung, wann komprimiert oder gewechselt werden sollte |
-| [team](team/) | Team in Stufen, wählbar mit `/team-0` bis `/team-4`: 0 Allein, 1 Delegieren (Planer + Umsetzer, Standard), 2 Prüfen, 3 Design, 4 Voll (Claude als CEO, Ingenieure bauen test-first, Prüfer bewerten bis zur Zielnote). Ersetzt team-delegate und frontend-team |
-| [skills-collection](skills-collection/) | Skills: `performance-workflow` (schneller Code nach Messung), `test-first` (erst Test, dann Code) und `befehl-erklaeren` (Shell-Befehle Schritt für Schritt erklären) |
 | [tdd-guard](tdd-guard/) | Erzwingt Test-first in jedem Git-Projekt: Code erst nach rotem Test, der Umsetzer ändert keine Tests, Zug und Commit nur mit grüner Suite |
-| [lean-code](lean-code/) | Schlanker Code als Dauerregel (nach Ponytail): kleinste vollständige Änderung, kein ungefragter Code; Tests, Sicherheit und Validierung werden nie gekürzt. Gilt auch für den Umsetzer |
 
 ## Installation
 
 Im Terminal-Prompt von Claude Code:
 
-    /plugin install token-counter --marketplace EmilOhligs/claude-mods
+    /plugin install tdd-guard --marketplace EmilOhligs/claude-mods
 
 Aus der Shell:
 
-    claude plugin install token-counter --marketplace EmilOhligs/claude-mods
+    claude plugin install tdd-guard --marketplace EmilOhligs/claude-mods
 
 In der Desktop-App: **+** neben dem Prompt, dann Plugins, Add marketplace mit `EmilOhligs/claude-mods`, dann Add plugin.
 
@@ -31,3 +27,7 @@ Bei einem privaten Repo muss auf dem Rechner ein git-Zugang für github.com eing
 1. Ordner `<mod-name>/` mit `.claude-plugin/plugin.json` und `hooks/` anlegen.
 2. Eintrag in `.claude-plugin/marketplace.json` ergänzen: `{ "name": "<mod-name>", "source": "./<mod-name>" }`.
 3. In der Tabelle oben eintragen.
+
+## Archiv
+
+In [`_archiv/`](_archiv/) liegen frühere Mods, die nicht mehr im Marketplace stehen und sich nicht mehr installieren lassen: [team](_archiv/team/), [lean-code](_archiv/lean-code/), [token-counter](_archiv/token-counter/) und [skills-collection](_archiv/skills-collection/).
