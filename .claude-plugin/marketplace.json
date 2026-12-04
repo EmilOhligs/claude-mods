@@ -5,24 +5,8 @@
   },
   "plugins": [
     {
-      "name": "token-counter",
-      "source": "./token-counter"
-    },
-    {
-      "name": "skills-collection",
-      "source": "./skills-collection"
-    },
-    {
       "name": "tdd-guard",
       "source": "./tdd-guard"
-    },
-    {
-      "name": "lean-code",
-      "source": "./lean-code"
-    },
-    {
-      "name": "team",
-      "source": "./team"
     }
   ]
 }
