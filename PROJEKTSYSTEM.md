@@ -72,7 +72,7 @@ In jedem Repo, in dem Claude Code arbeitet, [vorlagen/pull_request_template.md](
 
 Die Zeilen aus [vorlagen/zeilen-praeferenzen-und-projektanweisungen.md](vorlagen/zeilen-praeferenzen-und-projektanweisungen.md) einfügen:
 
-- eine Zeile in die persönlichen Präferenzen,
+- den ganzen Block als persönliche Präferenzen (ersetzt die bisherigen),
 - eine Zeile in die Projektanweisung jedes Arbeits-Projekts, mit dessen Namen in Sheldon,
 - eine Zeile in die Projektanweisung von Sheldon.
 
