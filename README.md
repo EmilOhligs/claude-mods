@@ -10,15 +10,23 @@ Meine Mods für Claude Code, gebündelt als Marketplace. Jeder Eintrag ist ein e
 
 ## Installation
 
-Im Terminal-Prompt von Claude Code:
+Aus der Shell, in zwei Schritten (Marketplace eintragen, dann installieren):
 
-    /plugin install tdd-guard --marketplace EmilOhligs/claude-mods
+    claude plugin marketplace add EmilOhligs/claude-mods
+    claude plugin install tdd-guard@claude-mods
 
-Aus der Shell:
+Im Prompt von Claude Code geht dasselbe mit `/plugin marketplace add EmilOhligs/claude-mods` und `/plugin install tdd-guard@claude-mods`; dort öffnet der zweite Befehl die Plugin-Ansicht, in der man den Scope wählt.
+
+Neuere Versionen können beides in einem Befehl, Shell ab 2.1.292, Prompt ab 2.1.275 (dort mit Rückfrage vor dem Eintragen):
 
     claude plugin install tdd-guard --marketplace EmilOhligs/claude-mods
+    /plugin install tdd-guard --marketplace EmilOhligs/claude-mods
 
-In der Desktop-App: **+** neben dem Prompt, dann Plugins, Add marketplace mit `EmilOhligs/claude-mods`, dann Add plugin.
+In der Desktop-App: **+** neben dem Prompt → **Add plugins** (oder **Plugins** → **Browse plugins**), tdd-guard wählen, Scope wählen. Den Marketplace vorher wie oben per Befehl eintragen.
+
+Prüfen: `claude plugin list` zeigt `tdd-guard` als aktiviert. Der Mod wirkt ab der nächsten neuen Sitzung oder nach `/reload-plugins`.
+
+Updates: Auto-Update ist für diesen Marketplace standardmäßig aus; einschalten unter `/plugin`, Tab Marketplaces. Von Hand: `claude plugin marketplace update claude-mods`, dann `claude plugin update tdd-guard@claude-mods`. Ein Update kommt nur an, wenn sich die `version` in `tdd-guard/.claude-plugin/plugin.json` ändert.
 
 Bei einem privaten Repo muss auf dem Rechner ein git-Zugang für github.com eingerichtet sein (SSH-Key oder `gh auth login` und `gh auth setup-git`).
 

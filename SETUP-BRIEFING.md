@@ -62,9 +62,9 @@ Danach:
 claude plugin install tdd-guard@claude-mods
 ```
 
-In der Desktop-App geht das auch über **+** neben dem Prompt → Plugins → Add marketplace → Add plugin. Im Terminal-Claude über `/plugin`. Die Option `mode` lässt sich bei der Installation oder später über `/plugin` einstellen. Der Mod wirkt ab der nächsten neuen Session.
+Neuere Versionen können beides in einem Befehl: `claude plugin install tdd-guard --marketplace EmilOhligs/claude-mods` (Shell ab 2.1.292). In der Desktop-App: **+** neben dem Prompt → **Add plugins** (oder **Plugins** → **Browse plugins**), tdd-guard wählen; den Marketplace vorher per Befehl eintragen. Im Terminal-Claude über `/plugin`. Prüfen mit `claude plugin list`. Die Option `mode` lässt sich bei der Installation oder später über `/plugin` einstellen. Der Mod wirkt ab der nächsten neuen Session oder nach `/reload-plugins`.
 
-**Updates:** Variante B kann sich automatisch aktualisieren (`autoUpdate`). Bei Variante A bleibt der Stand des Ordners; für Neues den Ordner ersetzen und `claude plugin marketplace update claude-mods` ausführen.
+**Updates bei Variante B:** Auto-Update ist für diesen Marketplace standardmäßig aus; einschalten unter `/plugin`, Tab Marketplaces. Von Hand: `claude plugin marketplace update claude-mods`, dann `claude plugin update tdd-guard@claude-mods`. Ein Update kommt nur an, wenn sich die `version` in `tdd-guard/.claude-plugin/plugin.json` ändert. **Bei Variante A** lädt Claude Code das Plugin direkt aus dem Ordner, unabhängig von `version`: Ordner ersetzen genügt, wirksam ab der nächsten Sitzung oder nach `/reload-plugins`.
 
 ### Projektsystem
 
