@@ -1,6 +1,6 @@
 # Projektsystem: Gegencheck, Pull Requests, Sheldon-Stand
 
-Stand: 2026-12-09. Wie Emil mit Claude in Projekten arbeitet, und wie die Teile dafür eingerichtet werden.
+Stand: 2026-12-09. Wie Emil mit Claude in Projekten arbeitet, und wie die Teile dafür eingerichtet werden. Begründung und Quellen: [METHODIK.md](METHODIK.md).
 
 ## Ablauf
 

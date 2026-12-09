@@ -30,7 +30,7 @@ Bei einem privaten Repo muss auf dem Rechner ein git-Zugang für github.com eing
 
 ## Projektsystem (Skills und Vorlagen)
 
-Neben den Mods liegen hier die Teile für Emils Arbeitsweise mit Claude: die Skills [gegencheck](skills/gegencheck/) und [sheldon-stand](skills/sheldon-stand/) sowie Vorlagen in [`vorlagen/`](vorlagen/) für die CLAUDE.md, die PR-Beschreibung und claude.ai. Sie sind kein Plugin, sondern werden nach `~/.claude/skills/` verlinkt bzw. in claude.ai hochgeladen. Ablauf und Installation: [PROJEKTSYSTEM.md](PROJEKTSYSTEM.md).
+Neben den Mods liegen hier die Teile für Emils Arbeitsweise mit Claude: die Skills [gegencheck](skills/gegencheck/) und [sheldon-stand](skills/sheldon-stand/) sowie Vorlagen in [`vorlagen/`](vorlagen/) für die CLAUDE.md, die PR-Beschreibung und claude.ai. Sie sind kein Plugin, sondern werden nach `~/.claude/skills/` verlinkt bzw. in claude.ai hochgeladen. Ablauf und Installation: [PROJEKTSYSTEM.md](PROJEKTSYSTEM.md). Worauf die Bauteile beruhen, mit Quellen und Grenzen: [METHODIK.md](METHODIK.md).
 
 ## Archiv
 
