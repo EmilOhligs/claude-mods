@@ -1,6 +1,6 @@
 ---
 name: gegencheck
-description: Prüft die Kernaussagen eines Arbeitsergebnisses gegen ihre Quellen und zeigt sie als feste Tabelle (Aussage, Urteil, Quelle mit Zitat). Nach jedem größeren Ergebnis, vor jedem PR und auf „prüf“.
+description: Prüft die Kernaussagen eines Arbeitsergebnisses gegen ihre Quellen und zeigt sie als feste Tabelle (Aussage, Urteil, Quelle mit Zitat). Nach jedem größeren Ergebnis, vor jedem PR und auf „prüf“ oder „Gegencheck“.
 ---
 
 # Gegencheck

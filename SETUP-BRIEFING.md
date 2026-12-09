@@ -62,7 +62,7 @@ Danach:
 claude plugin install tdd-guard@claude-mods
 ```
 
-Neuere Versionen können beides in einem Befehl: `claude plugin install tdd-guard --marketplace EmilOhligs/claude-mods` (Shell ab 2.1.292). In der Desktop-App: **+** neben dem Prompt → **Add plugins** (oder **Plugins** → **Browse plugins**), tdd-guard wählen; den Marketplace vorher per Befehl eintragen. Im Terminal-Claude über `/plugin`. Prüfen mit `claude plugin list`. Die Option `mode` lässt sich bei der Installation oder später über `/plugin` einstellen. Der Mod wirkt ab der nächsten neuen Session oder nach `/reload-plugins`.
+Neuere Versionen können beides in einem Befehl: `claude plugin install tdd-guard --marketplace EmilOhligs/claude-mods` (Shell ab 2.1.292). In der Desktop-App: **+** neben dem Prompt → **Add plugins** (oder **Plugins** → **Browse plugins**), tdd-guard wählen; den Marketplace vorher per Befehl eintragen. Im Terminal-Claude über `/plugin`. Prüfen mit `claude plugin list`. Die Option `mode` lässt sich bei der Installation oder später über `/plugin` einstellen. Der Mod wirkt ab der nächsten neuen Sitzung oder nach `/reload-plugins`.
 
 **Updates bei Variante B:** Auto-Update ist für diesen Marketplace standardmäßig aus; einschalten unter `/plugin`, Tab Marketplaces. Von Hand: `claude plugin marketplace update claude-mods`, dann `claude plugin update tdd-guard@claude-mods`. Ein Update kommt nur an, wenn sich die `version` in `tdd-guard/.claude-plugin/plugin.json` ändert. **Bei Variante A** lädt Claude Code das Plugin direkt aus dem Ordner, unabhängig von `version`: Ordner ersetzen genügt, wirksam ab der nächsten Sitzung oder nach `/reload-plugins`.
 
@@ -123,7 +123,7 @@ Pro Projekt lässt sich `tdd-guard` in `.claude/tdd-guard.json` anpassen oder mi
 
 ## Prüfen, ob alles läuft
 
-In einer **neuen** Session:
+In einer **neuen** Sitzung:
 
 1. `tdd-guard`: In einem Git-Projekt eine Quelldatei ohne geänderten Test bearbeiten lassen; die Änderung wird abgelehnt (bzw. bei `warn` nur kommentiert). Optional die Tests des Mods: `claude plugin test tdd-guard`.
 2. Skills in Claude Code: `/skills` listet `gegencheck` (und `sheldon-stand`, falls übernommen).

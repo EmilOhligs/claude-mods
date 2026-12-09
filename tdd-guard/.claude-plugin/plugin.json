@@ -1,7 +1,7 @@
 {
   "name": "tdd-guard",
   "version": "0.4.0",
-  "description": "Test-first in every git project: code changes need a red test first, the implementer never edits tests, turns and commits end only with a green suite",
+  "description": "Test-first in every git project: source changes need a changed or new test file first, no new skip markers, turns and commits end only with a green suite",
   "userConfig": {
     "mode": {
       "type": "string",

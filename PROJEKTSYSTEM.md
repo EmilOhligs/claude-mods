@@ -20,7 +20,7 @@ Stand: 2026-12-09. Wie Emil mit Claude in Projekten arbeitet, und wie die Teile 
 | [vorlagen/pull_request_template.md](vorlagen/pull_request_template.md) | PR-Vorlage mit Pflichtabschnitt Gegencheck | `.github/pull_request_template.md` in jedem Code-Repo |
 | [vorlagen/zeilen-praeferenzen-und-projektanweisungen.md](vorlagen/zeilen-praeferenzen-und-projektanweisungen.md) | Zeilen für claude.ai | Präferenzen und Projektanweisungen |
 
-Die Skills liegen bewusst nicht in einem Plugin: Plugin-Skills bekämen ein Präfix (`plugin:gegencheck`), die Regeln rufen sie aber als `gegencheck` und `sheldon-stand` auf.
+Die Skills liegen bewusst nicht in einem Plugin: Plugin-Skills trügen den Plugin-Namen als Präfix (`<plugin-name>:gegencheck`), die Regeln rufen sie aber als `gegencheck` und `sheldon-stand` auf.
 
 ### Skill `gegencheck`
 
@@ -44,15 +44,7 @@ Die Repo-Pfade unten gehen von `~/Developer/claude-mods` aus.
 
 ### Claude Code (Mac)
 
-Beide Skills nach `~/.claude/skills/` verlinken; so wirken Änderungen im Repo sofort:
-
-```bash
-mkdir -p ~/.claude/skills && ln -s ~/Developer/claude-mods/skills/gegencheck ~/Developer/claude-mods/skills/sheldon-stand ~/.claude/skills/
-```
-
-Legt den Ordner an, falls er fehlt, und zwei symbolische Links darin. Ändert nichts im Repo; dauerhaft für alle Claude-Code-Sitzungen. Gibt es dort schon einen Eintrag gleichen Namens, überspringt `ln` ihn mit „File exists“ (nichts wird überschrieben) und legt den anderen Link trotzdem an; danach mit `ls -l ~/.claude/skills` nachsehen.
-
-Prüfen: in einer neuen Sitzung `/skills` aufrufen, beide müssen erscheinen.
+Beide Skills nach `~/.claude/skills/` verlinken; Befehl und Erklärung stehen in der [README, Laden in Claude Code](README.md#laden-in-claude-code). Prüfen: `/skills` aufrufen, beide müssen erscheinen.
 
 ### claude.ai
 
