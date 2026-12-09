@@ -1,36 +1,38 @@
-# tdd-guard (Claude Code Mod)
+# tdd-guard (Claude Code mod)
 
-Test-first in jedem Git-Projekt: erst ein Test, dann der Code. Der Mod schreibt die Regeln in den System-Prompt und setzt sie mit Hooks durch. Durchgesetzt wird, dass eine Testdatei geändert oder neu ist; ob der Test rot ist, prüft der Mod nicht, er meldet das Testergebnis aber sofort zurück.
+Test-first in every Git project: first a test, then the code. The mod writes the rules into the system prompt and enforces them with hooks. What is enforced is that a test file has been changed or is new; the mod does not check whether the test is red, but it reports the test result back immediately.
 
-## Was erzwungen wird
+The messages and rules the mod shows to Claude are in German.
 
-Alles gilt nur in Git-Repositories.
+## What is enforced
 
-- **Code erst nach einem Test:** Eine Quelldatei lässt sich erst ändern, wenn in der Arbeitskopie eine Testdatei geändert oder neu ist. Ändert ein Shell-Befehl trotzdem Quellcode, wird die Änderung abgelehnt und mit `git stash` zurückgenommen (zurückholen mit `git stash pop`).
-- **Rollen (nur mit den archivierten Agenten von `team` oder mit elias-mods):** Der Umsetzer (`team:umsetzer`) und die Ingenieure (`team:*-ingenieur`) dürfen keine Testdateien ändern, der Tester (`team:tester`) keinen Quellcode. Die alten Namen von team-delegate und frontend-team gelten übergangsweise mit. Für `frontend-team` (elias-mods) gilt das genauso: `test-ingenieur` wie der Tester, `ui-`, `logik-` und `anbindungs-ingenieur` wie der Umsetzer.
-- **Kein Wegschalten von Tests:** Neue `skip`-, `xfail`-, `only`- oder `ignore`-Marker werden abgelehnt (pytest, unittest, Jest/Vitest/Mocha, Go, Rust).
-- **Sofortige Rückmeldung:** Nach jeder Änderung an einer Testdatei läuft dieser Test, und Claude bekommt das Ergebnis (rot oder grün) samt Fehlermeldung zurück. Code-Dateien prüft zusätzlich der Linter, falls einer erkannt wurde.
-- **Antwortende nur mit grüner Suite:** Gibt es Codeänderungen, laufen am Ende einer Antwort (Turn) Tests und Linter. Sind sie rot, wird die Antwort einmal angehalten. Das gilt auch für Umsetzer und Ingenieure (Rollen wie oben), nicht für andere Subagenten.
-- **Commit nur mit grüner Suite:** Ein `git commit` geht nur durch, wenn Linter, Formatprüfung und Tests grün sind.
-- **Regeln für Subagenten:** Beim Start eines Umsetzers oder Ingenieurs (Rollen wie oben) hängt der Mod die Test-first-Regeln an dessen Auftrag an.
-- **Konfiguration geschützt:** Claude darf `.claude/tdd-guard.json` nicht ändern.
+Everything applies only in Git repositories.
 
-## Erkennung
+- **Code only after a test:** a source file can only be changed once a test file in the working copy has been changed or is new. If a shell command changes source code anyway, the change is rejected and taken back with `git stash` (restore it with `git stash pop`).
+- **Roles (only with the archived agents of `team` or with elias-mods):** the implementer (`team:umsetzer`) and the engineers (`team:*-ingenieur`) may not change test files, the tester (`team:tester`) may not change source code. The old names from team-delegate and frontend-team still apply for now. The same holds for `frontend-team` (elias-mods): `test-ingenieur` like the tester, `ui-`, `logik-` and `anbindungs-ingenieur` like the implementer.
+- **No switching tests off:** new `skip`, `xfail`, `only` or `ignore` markers are rejected (pytest, unittest, Jest/Vitest/Mocha, Go, Rust).
+- **Immediate feedback:** after every change to a test file that test runs, and Claude gets the result (red or green) including the error message. Code files are additionally checked by the linter, if one was detected.
+- **End of a turn only with a green suite:** if there are code changes, tests and linter run at the end of a turn. If they are red, ending the turn is blocked once. This also applies to implementers and engineers (roles as above), not to other subagents.
+- **Commit only with a green suite:** a `git commit` only goes through if linter, format check and tests are green.
+- **Rules for subagents:** when an implementer or engineer starts (roles as above), the mod appends the test-first rules to its brief.
+- **Configuration protected:** Claude may not change `.claude/tdd-guard.json`.
 
-| Projekt | Tests | Linter |
+## Detection
+
+| Project | Tests | Linter |
 | --- | --- | --- |
-| Python (`pyproject.toml`, `setup.py`, `setup.cfg` oder `pytest.ini`) | `pytest` aus `.venv`, sonst `python3` | `ruff` aus `.venv`, falls vorhanden (nur für `.py`-Dateien) |
-| Node (`package.json` mit echtem `test`-Skript) | `npm test` | `npm run lint`, falls ein `lint`-Skript existiert |
+| Python (`pyproject.toml`, `setup.py`, `setup.cfg` or `pytest.ini`) | `pytest` from `.venv`, otherwise `python3` | `ruff` from `.venv`, if present (only for `.py` files) |
+| Node (`package.json` with a real `test` script) | `npm test` | `npm run lint`, if a `lint` script exists |
 
-Testdateien erkennt der Mod an typischen Namen wie `test_*.py`, `*_test.go`, `*.test.ts` und `*.spec.js` oder daran, dass sie in einem Ordner `tests/`, `test/`, `__tests__/` oder `spec/` liegen. Nicht als Quellcode zählen: `scripts/`, `docs/`, `examples/`, `.claude/`, Fixtures und Konfigurationsdateien.
+The mod recognises test files by typical names such as `test_*.py`, `*_test.go`, `*.test.ts` and `*.spec.js`, or by their location in a folder `tests/`, `test/`, `__tests__/` or `spec/`. Not counted as source code: `scripts/`, `docs/`, `examples/`, `.claude/`, fixtures and configuration files.
 
-## Einstellungen
+## Settings
 
-- **Mod-Option `mode`:**
-  - `block` (Standard): Verstöße werden abgelehnt.
-  - `warn`: Verstöße gehen durch, Claude bekommt einen Hinweis.
-  - `off`: Der Mod ist aus.
-- **Pro Projekt** in `.claude/tdd-guard.json` (diese Datei pflegt nur der Mensch):
+- **Mod option `mode`:**
+  - `block` (default): violations are rejected.
+  - `warn`: violations go through, Claude gets a notice.
+  - `off`: the mod is off.
+- **Per project** in `.claude/tdd-guard.json` (only the human maintains this file):
 
 ```json
 {
@@ -44,14 +46,14 @@ Testdateien erkennt der Mod an typischen Namen wie `test_*.py`, `*_test.go`, `*.
 }
 ```
 
-  Jeder Schlüssel ist optional, `{file}` steht für die geänderte Datei. Mit `{"enabled": false}` ist der Mod in diesem Projekt aus.
+  Every key is optional; `{file}` stands for the changed file. With `{"enabled": false}` the mod is off in that project.
 
-## Dateien
+## Files
 
-- `hooks/rules.ts`: reine Logik, also Pfaderkennung, Entscheidungen, Meldungen und Prompt-Texte
-- `hooks/register.ts`: die Verdrahtung mit `tool.call`, `classic.Stop`, `classic.SubagentStop`, `prompt.compose` und `agent.spawn`
-- `hooks/rules.test.ts` und `hooks/register.test.ts`: die Tests (`claude plugin test <ordner>`)
+- `hooks/rules.ts`: pure logic, i.e. path detection, decisions, messages and prompt texts
+- `hooks/register.ts`: the wiring with `tool.call`, `classic.Stop`, `classic.SubagentStop`, `prompt.compose` and `agent.spawn`
+- `hooks/rules.test.ts` and `hooks/register.test.ts`: the tests (`claude plugin test <folder>`)
 
-## Offen
+## Known gaps
 
-- Ändert ein Shell-Befehl Quellcode ohne geänderten Test, wird das erkannt und per `git stash` zurückgenommen. Nicht erkannt werden Quelldateien, die schon vor dem Befehl geändert waren (siehe Kommentar in `hooks/register.ts`).
+- If a shell command changes source code without a changed test, this is detected and taken back with `git stash`. Source files that were already changed before the command are not detected (see the comment in `hooks/register.ts`).
