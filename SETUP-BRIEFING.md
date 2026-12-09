@@ -90,7 +90,7 @@ Diese Einstellungen gehören nicht zum Repo, sondern zu Claude Code selbst, in `
     "enabled": true,
     "failIfUnavailable": true,
     "allowUnsandboxedCommands": false,
-    "excludedCommands": ["gh pr create *", "gh pr view *", "gh pr list *", "gh pr checks *", "gh auth status"],
+    "excludedCommands": ["gh pr create *", "gh pr view *", "gh pr list *", "gh pr checks *", "gh pr edit *", "gh auth status"],
     "filesystem": { "allowWrite": ["~/Documents/<eigener Ordner>"] },
     "network": {
       "allowedDomains": ["github.com", "api.github.com", "*.githubusercontent.com",
@@ -109,7 +109,7 @@ Was die Blöcke bedeuten und was man anpassen kann:
 - **`permissions.deny`**: Claude darf Schlüssel und Geheimnisse (SSH, AWS, GPG, `.env`) nicht lesen und die eigenen Einstellungen nicht ändern. Sehr empfehlenswert, Liste nach Bedarf erweitern.
 - **`permissions.additionalDirectories`** und **`sandbox.filesystem.allowWrite`**: Ordner außerhalb des Projekts, die Claude zusätzlich lesen bzw. beschreiben darf. Bei Emil ist das sein Notizordner. Ohne eigenen Bedarf weglassen.
 - **`sandbox`**: Shell-Befehle laufen in einer Sandbox des Betriebssystems (macOS: Seatbelt, Linux: bubblewrap). `failIfUnavailable: true` bricht ab, wenn es keine Sandbox gibt; `allowUnsandboxedCommands: false` verbietet, dass Claude einzelne Befehle aus der Sandbox nimmt.
-- **`sandbox.excludedCommands`**: Befehle, die außerhalb der Sandbox laufen, mit den vollen Rechten der Person. `gh` scheitert in der Sandbox auf macOS an der Zertifikatsprüfung; Emil gibt deshalb nur die PR-Befehle frei, nicht `gh *`. Andere `gh`-Befehle (mergen, löschen, `gh api`) laufen damit weiter in der Sandbox und scheitern dort. Die Grenze zieht der Musterabgleich von Claude Code, keine Rechteprüfung bei GitHub: Das Token von `gh` selbst darf mehr. `excludedCommands` gehört in `~/.claude/settings.json`; in Projektdateien wird es ignoriert, wenn die Sandbox über Managed Settings erzwungen ist. Wer keine PRs aus Claude Code will, lässt den Eintrag weg.
+- **`sandbox.excludedCommands`**: Befehle, die außerhalb der Sandbox laufen, mit den vollen Rechten der Person. `gh` scheitert in der Sandbox auf macOS an der Zertifikatsprüfung; Emil gibt deshalb nur die PR-Befehle frei, nicht `gh *`: anlegen, lesen, Checks ansehen und bearbeiten (Titel, Beschreibung, Labels, Ziel-Branch). Andere `gh`-Befehle (mergen, löschen, `gh api`) laufen damit weiter in der Sandbox und scheitern dort. Die Grenze zieht der Musterabgleich von Claude Code, keine Rechteprüfung bei GitHub: Das Token von `gh` selbst darf mehr. `excludedCommands` gehört in `~/.claude/settings.json`; in Projektdateien wird es ignoriert, wenn die Sandbox über Managed Settings erzwungen ist. Wer keine PRs aus Claude Code will, lässt den Eintrag weg.
 - **`sandbox.network.allowedDomains`**: Welche Hosts Shell-Befehle erreichen dürfen. Emil hat GitHub und PyPI; wer mit Node arbeitet, ergänzt z. B. `registry.npmjs.org`.
 - **`autoMode`**: Zusätzliche Grenzen für den Auto-Modus (Claude arbeitet ohne Nachfrage). Nur relevant, wenn die Person den Auto-Modus nutzt.
 
