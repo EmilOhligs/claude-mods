@@ -28,6 +28,10 @@ Bei einem privaten Repo muss auf dem Rechner ein git-Zugang für github.com eing
 2. Eintrag in `.claude-plugin/marketplace.json` ergänzen: `{ "name": "<mod-name>", "source": "./<mod-name>" }`.
 3. In der Tabelle oben eintragen.
 
+## Projektsystem (Skills und Vorlagen)
+
+Neben den Mods liegen hier die Teile für Emils Arbeitsweise mit Claude: die Skills [gegencheck](skills/gegencheck/) und [sheldon-stand](skills/sheldon-stand/) sowie Vorlagen in [`vorlagen/`](vorlagen/) für die CLAUDE.md, die PR-Beschreibung und claude.ai. Sie sind kein Plugin, sondern werden nach `~/.claude/skills/` verlinkt bzw. in claude.ai hochgeladen. Ablauf und Installation: [PROJEKTSYSTEM.md](PROJEKTSYSTEM.md).
+
 ## Archiv
 
 In [`_archiv/`](_archiv/) liegen frühere Mods, die nicht mehr im Marketplace stehen und sich nicht mehr installieren lassen: [team](_archiv/team/), [lean-code](_archiv/lean-code/), [token-counter](_archiv/token-counter/) und [skills-collection](_archiv/skills-collection/).
