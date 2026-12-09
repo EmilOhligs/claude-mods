@@ -70,7 +70,7 @@ Nach einer Änderung am Skill das ZIP neu bauen und erneut hochladen; claude.ai 
 
 Den Inhalt von [vorlagen/claude-md-regel.md](vorlagen/claude-md-regel.md) an `~/.claude/CLAUDE.md` anhängen. Die Regel verlangt Branch statt `main`, Tests vor Umsetzung, Gegencheck mit Prüfer vor jedem PR und das Angebot des Sheldon-Stands am Sitzungsende.
 
-Zusammenspiel mit der bestehenden CLAUDE.md: Dort gilt „Commit nur auf ausdrückliches Wort“ und „den PR legt Emil selbst an“ (kein `gh` auf dem Mac). Claude liefert dann Titel und Beschreibung des PRs samt `## Gegencheck` und den Link zum Anlegen. Tests gelten als freigegeben durch Emils Okay im Chat oder durch Merge des Test-PRs; so steht es übereinstimmend in der Regel, im Skill `gegencheck` und in der bestehenden CLAUDE.md.
+Zusammenspiel mit der bestehenden CLAUDE.md: Dort gilt „Commit nur auf ausdrückliches Wort“. Den PR legt Claude mit `gh pr create` an, nachdem es Titel und Beschreibung samt `## Gegencheck` gezeigt hat; mergen tut Emil. Damit `gh` trotz Sandbox läuft, stehen nur die PR-Befehle in `sandbox.excludedCommands` (siehe [SETUP-BRIEFING.md](SETUP-BRIEFING.md), Abschnitt „Zugriffe und Sicherheit“). Tests gelten als freigegeben durch Emils Okay im Chat oder durch Merge des Test-PRs; so steht es in der Regel und im Skill `gegencheck`; die bestehende CLAUDE.md nennt das Okay im Chat.
 
 ### PR-Vorlage
 

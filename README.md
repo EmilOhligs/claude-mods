@@ -6,7 +6,7 @@ Meine Mods für Claude Code, gebündelt als Marketplace. Jeder Eintrag ist ein e
 
 | Mod | Was er macht |
 | --- | --- |
-| [tdd-guard](tdd-guard/) | Erzwingt Test-first in jedem Git-Projekt: Code erst nach rotem Test, der Umsetzer ändert keine Tests, Zug und Commit nur mit grüner Suite |
+| [tdd-guard](tdd-guard/) | Erzwingt Test-first in jedem Git-Projekt: Code erst nach rotem Test, keine neuen skip-Marker, Zug und Commit nur mit grüner Suite |
 
 ## Installation
 
